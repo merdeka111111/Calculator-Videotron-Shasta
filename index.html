@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Videotron Indoor - PT. SHASTA ADHIJAYA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --accent-color: #00d2ff;
+            --text-color: #e0e0e0;
+            --shadow-3d: 0 10px 20px rgba(0,0,0,0.5), 0 6px 6px rgba(0,0,0,0.5);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .company-name {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 3px 3px 0px #333, 5px 5px 15px rgba(0,0,0,0.8);
+            margin: 0;
+        }
+
+        .app-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            margin: 10px 0;
+        }
+
+        .app-desc {
+            font-size: 1rem;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        /* Customer Info Box */
+        .info-section {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-3d);
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            border: 1px solid #444;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label { margin-bottom: 5px; font-weight: 600; }
+        .input-group span { font-size: 0.8rem; font-style: italic; color: #bbb; margin-bottom: 5px; }
+        
+        input, select {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #555;
+            background: #3d3d3d;
+            color: white;
+            outline: none;
+        }
+
+        /* Grid Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-3d);
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .card h3 { border-bottom: 1px solid #444; padding-bottom: 10px; margin-top: 0; color: var(--accent-color); }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            font-size: 0.9rem;
+        }
+
+        .spec-item input {
+            width: 120px;
+            padding: 5px;
+            text-align: right;
+            border-radius: 4px;
+        }
+
+        /* Table Style */
+        .table-container {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            overflow-x: auto;
+            box-shadow: var(--shadow-3d);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th { background: #3d3d3d; padding: 15px; text-align: left; color: var(--accent-color); }
+        td { padding: 12px; border-bottom: 1px solid #444; }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-add { background: #28a745; color: white; margin-top: 10px; }
+        .btn-delete { background: #dc3545; color: white; font-size: 0.8rem; }
+
+        /* Visualizer */
+        #visualizer-box {
+            margin-top: 30px;
+            background: #000;
+            border: 2px solid var(--accent-color);
+            border-radius: 10px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+            text-align: center;
+        }
+
+        .footer-shading {
+            background: linear-gradient(90deg, #00d2ff 0%, #3a7bd5 100%);
+            color: #000;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 10px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 class="company-name">PT. SHASTA ADHIJAYA</h1>
+    <div class="app-title">Kalkulator Videotron Indoor Auromage</div>
+    <div class="app-desc">Hitung kebutuhan modul LED, controller, dan daya listrik untuk instalasi Videotron indoor</div>
+</header>
+
+<div class="info-section">
+    <div class="input-group">
+        <label>Divisi / Unit Kerja</label>
+        <span>Di isi nama Dinas</span>
+        <input type="text" placeholder="Contoh: Dinas Komunikasi dan Informatika">
+    </div>
+    <div class="input-group">
+        <label>Nama Instansi</label>
+        <span>Di isi nama Nama Kota/Kabupaten/Kementrian/Lembaga</span>
+        <input type="text" placeholder="Contoh: Kabupaten Gresik">
+    </div>
+</div>
+
+<div class="card" style="margin-bottom: 25px;">
+    <div class="main-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+        <div class="input-group">
+            <label>Pilih Tipe Modul</label>
+            <select id="moduleSelect" onchange="updateModuleSpecs()">
+                <option value="P1.56">P1.56 (320x160mm)</option>
+                <option value="P1.83">P1.83 (320x160mm)</option>
+                <option value="P2.5" selected>P2.5 (320x160mm)</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>Lebar Videotron (Meter)</label>
+            <select id="widthSelect" onchange="calculate()"></select>
+        </div>
+        <div class="input-group">
+            <label>Tinggi Videotron (Meter)</label>
+            <select id="heightSelect" onchange="calculate()"></select>
+        </div>
+    </div>
+</div>
+
+<div class="main-grid">
+    <div class="card">
+        <h3>Spesifikasi Modul</h3>
+        <div id="specFields">
+            <div class="spec-item"><span>LED Type</span> <input type="text" value="SMD1515"></div>
+            <div class="spec-item"><span>Pixel Pitch</span> <input type="text" id="ppField" value="2.5mm"></div>
+            <div class="spec-item"><span>Resolution</span> <input type="text" id="resField" value="128x64"></div>
+            <div class="spec-item"><span>Brightness</span> <input type="text" value="≥600 nits"></div>
+            <div class="spec-item"><span>Refresh Rate</span> <input type="text" value="3840Hz"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Ukuran Videotron</h3>
+        <div class="spec-item"><span>Actual Dimensi (LxT)</span> <b id="actualSize">-</b></div>
+        <div class="spec-item"><span>Total Resolusi</span> <b id="totalRes">-</b></div>
+        <div class="spec-item"><span>Total Pixel</span> <input type="text" id="totalPixel" value="0"></div>
+    </div>
+
+    <div class="card">
+        <h3>Kebutuhan Modul & Daya</h3>
+        <div class="spec-item"><span>Modul Horisontal</span> <b id="modH">-</b></div>
+        <div class="spec-item"><span>Modul Vertikal</span> <b id="modV">-</b></div>
+        <div class="spec-item"><span>Total Modul</span> <b id="modTotal">-</b></div>
+        <div class="spec-item"><span>Total Daya (Max)</span> <b id="pwrTotal">-</b></div>
+        <div class="spec-item"><span>Rekomendasi Daya</span> <b id="pwrRec">-</b></div>
+    </div>
+</div>
+
+<div class="card" style="margin-bottom: 25px;">
+    <h3>Kebutuhan Sistem Pendukung</h3>
+    <div class="main-grid" style="grid-template-columns: 1fr 2fr;">
+        <div class="input-group">
+            <label>Pilih Video Controller</label>
+            <select id="controllerSelect" onchange="updateControllerInfo()">
+                <option value="TU15">Novastar TU15 Pro</option>
+                <option value="TU20">Novastar TU20 Pro</option>
+                <option value="TB30">Novastar TB30</option>
+                <option value="VX400">Novastar VX400</option>
+                <option value="VX1000">Novastar VX1000</option>
+            </select>
+        </div>
+        <div id="controllerNote" style="font-size: 0.9rem; padding: 10px; background: #3d3d3d; border-radius: 8px;">
+            Pilih kontroler untuk melihat rekomendasi.
+        </div>
+    </div>
+</div>
+
+<div class="table-container">
+    <h3>Estimasi Harga dan Layanan</h3>
+    <table id="priceTable">
+        <thead>
+            <tr>
+                <th>Komponen</th>
+                <th>Jumlah</th>
+                <th>Satuan</th>
+                <th>Harga Satuan</th>
+                <th>Total</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4" align="right"><b>Sub Total</b></td>
+                <td id="subTotal">Rp 0</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="4" align="right">Diskon</td>
+                <td><input type="number" id="discountInput" value="0" oninput="updateGrandTotal()" style="width:100px"></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="4" align="right"><b>TOTAL AKHIR</b></td>
+                <td id="grandTotal" style="color: var(--accent-color); font-weight: bold;">Rp 0</td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+    <button class="btn btn-add" onclick="addRow()">+ Tambah Baris</button>
+</div>
+
+<div id="visualizer-box">
+    <div id="ledGraphic" style="border: 1px solid #555; background: #111;">
+        <p id="visLabel" style="color: #666; font-size: 12px;"></p>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 20px;">
+    <h3>Konfigurasi Final</h3>
+    <div id="summaryReport" style="white-space: pre-line;"></div>
+</div>
+
+<div class="footer-shading">
+    2026 by PT SHASTA ADHIJAYA
+</div>
+
+<script>
+    const moduleData = {
+        'P1.56': { pp: '1.56mm', res: '204x102', w: 320, h: 160 },
+        'P1.83': { pp: '1.83mm', res: '174x87', w: 320, h: 160 },
+        'P2.5': { pp: '2.5mm', res: '128x64', w: 320, h: 160 }
+    };
+
+    const controllerData = {
+        'TU15': 'Rekomendasi untuk resolusi standar. Kelebihan: Mendukung integrasi Android UI.',
+        'TU20': 'Kelebihan: Kapasitas pixel lebih besar, cocok untuk layar lebar.',
+        'VX400': 'Kelebihan: All-in-one controller dengan input melimpah.',
+        'VX1000': 'Rekomendasi untuk layar resolusi tinggi (Up to 6.5 Juta Pixel).'
+    };
+
+    function init() {
+        const wSel = document.getElementById('widthSelect');
+        const hSel = document.getElementById('heightSelect');
+        
+        for(let i=10; i<=200; i++) {
+            let val = (i/10).toFixed(1);
+            wSel.options.add(new Option(val + ' Meter', val));
+        }
+        for(let i=5; i<=80; i++) {
+            let val = (i/10).toFixed(1);
+            hSel.options.add(new Option(val + ' Meter', val));
+        }
+        wSel.value = "3.0";
+        hSel.value = "2.0";
+        updateModuleSpecs();
+    }
+
+    function updateModuleSpecs() {
+        const type = document.getElementById('moduleSelect').value;
+        const data = moduleData[type];
+        document.getElementById('ppField').value = data.pp;
+        document.getElementById('resField').value = data.res;
+        calculate();
+    }
+
+    function calculate() {
+        const type = document.getElementById('moduleSelect').value;
+        const targetW = parseFloat(document.getElementById('widthSelect').value) * 1000;
+        const targetH = parseFloat(document.getElementById('heightSelect').value) * 1000;
+        const modW = moduleData[type].w;
+        const modH = moduleData[type].h;
+
+        const countH = Math.ceil(targetW / modW);
+        const countV = Math.ceil(targetH / modH);
+        const totalMod = countH * countV;
+        
+        const actualW = countH * modW;
+        const actualH = countV * modH;
+
+        document.getElementById('modH').innerText = countH;
+        document.getElementById('modV').innerText = countV;
+        document.getElementById('modTotal').innerText = totalMod;
+        document.getElementById('actualSize').innerText = `${actualW}mm x ${actualH}mm`;
+        
+        // Daya (Estimasi 30W per modul max)
+        const pwrMax = totalMod * 30;
+        document.getElementById('pwrTotal').innerText = pwrMax + " Watt";
+        document.getElementById('pwrRec').innerText = Math.ceil(pwrMax * 1.2) + " Watt (Stabil)";
+
+        // Visualizer scale
+        const vis = document.getElementById('ledGraphic');
+        vis.style.width = (actualW / 10) + 'px';
+        vis.style.height = (actualH / 10) + 'px';
+        document.getElementById('visLabel').innerText = `${actualW}mm x ${actualH}mm`;
+
+        updatePriceTable(totalMod);
+        generateSummary();
+    }
+
+    function updatePriceTable(totalMod) {
+        const items = [
+            ['Modul LED', totalMod, 'Pcs', 500000],
+            ['Video Controller', 1, 'Unit', 15000000],
+            ['Instalasi & Setting', 1, 'Lot', 5000000]
+        ];
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+        items.forEach(item => addRow(item[0], item[1], item[2], item[3]));
+        updateGrandTotal();
+    }
+
+    function addRow(name='', qty=1, unit='Pcs', price=0) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><input type="text" value="${name}" style="width:90%"></td>
+            <td><input type="number" class="qty" value="${qty}" oninput="updateGrandTotal()" style="width:60px"></td>
+            <td><input type="text" value="${unit}" style="width:60px"></td>
+            <td><input type="number" class="uprice" value="${price}" oninput="updateGrandTotal()"></td>
+            <td class="rowTotal">0</td>
+            <td><button class="btn btn-delete" onclick="this.parentElement.parentElement.remove(); updateGrandTotal();">Hapus</button></td>
+        `;
+        document.getElementById('tableBody').appendChild(tr);
+    }
+
+    function updateGrandTotal() {
+        let subtotal = 0;
+        document.querySelectorAll('#tableBody tr').forEach(tr => {
+            const qty = tr.querySelector('.qty').value;
+            const price = tr.querySelector('.uprice').value;
+            const total = qty * price;
+            tr.querySelector('.rowTotal').innerText = 'Rp ' + total.toLocaleString();
+            subtotal += total;
+        });
+        const discount = document.getElementById('discountInput').value;
+        document.getElementById('subTotal').innerText = 'Rp ' + subtotal.toLocaleString();
+        document.getElementById('grandTotal').innerText = 'Rp ' + (subtotal - discount).toLocaleString();
+    }
+
+    function updateControllerInfo() {
+        const val = document.getElementById('controllerSelect').value;
+        document.getElementById('controllerNote').innerText = controllerData[val];
+        generateSummary();
+    }
+
+    function generateSummary() {
+        const report = `
+        Konfigurasi: ${document.getElementById('moduleSelect').value}
+        Susunan: ${document.getElementById('modH').innerText} (H) x ${document.getElementById('modV').innerText} (V)
+        Total Modul: ${document.getElementById('modTotal').innerText} Pcs
+        Dimensi Akhir: ${document.getElementById('actualSize').innerText}
+        Controller: ${document.getElementById('controllerSelect').selectedOptions[0].text}
+        Kebutuhan Daya: ${document.getElementById('pwrRec').innerText}`;
+        document.getElementById('summaryReport').innerText = report;
+    }
+
+    window.onload = init;
+</script>
+</body>
+</html>
